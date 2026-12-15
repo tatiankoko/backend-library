@@ -10,7 +10,6 @@ const app = express();
 
 const {
     PORT = 3005,
-    API_URL= "http://127.0.0.1",
     MONGODB_URI= "mongodb://localhost:27017/library_mongodb"
 } = process.env;
 
@@ -36,6 +35,10 @@ app.get('/', (req, res) => {
     });
 });
 
+app.get('/health', (req, res) => {
+    res.status(200).json({ status: 'ok' });
+});
+
 app.use(userRouter);
 app.use(bookRouter);
 
@@ -43,4 +46,4 @@ app.use((request, response) => {
     response.status(404).json({ error: 'Route not found' });
 });
 
-app.listen(PORT, ()=> console.log(`Server started on ${API_URL}:${PORT}`));
+app.listen(PORT, ()=> console.log(`Server started on port ${PORT}`));
