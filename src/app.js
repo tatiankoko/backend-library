@@ -26,13 +26,16 @@ app.use((request, response, next) => {
     next();
 });
 
-app.get('/', (req, res) => {
-    res.status(200);
-    res.send('Hello World!');
-})
-
 app.use(cors());
 app.use(bodyParser.json());
+
+app.get('/', (req, res) => {
+    res.status(200).json({
+        message: 'Library API is running',
+        docs: 'https://github.com/tatiankoko/backend-library#readme'
+    });
+});
+
 app.use(userRouter);
 app.use(bookRouter);
 
